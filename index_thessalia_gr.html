@@ -155,6 +155,7 @@
   <select id="basemapSelect">
     <option value="https://basemaps.cartocdn.com/gl/positron-gl-style/style.json">Light</option>
     <option value="https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json" selected>Dark</option>
+	<option value="https://tiles.openfreemap.org/styles/liberty">OSM</option>
   </select>
 </div>
 
@@ -171,7 +172,7 @@
 
   <!-- Επίπεδο 1 -->
   <!-- 🗺️ Αντικαταστήστε το «Population Density (Choropleth Map)» με την ονομασία επιπέδου της επιλογής σας (γραμμή 174) -->
-  <input type="checkbox" id="popdensToggle"> <strong>Population Density (Choropleth Map)</strong><br>
+  <input type="checkbox" id="popdensToggle"> <strong>Πυκνότητα πληθυσμού (Χωροπληθής χάρτης)</strong><br>
   <div class="layer-controls" id="popdensControls">
     <label>Classification method:
       <select id="classificationMethod">
@@ -198,7 +199,7 @@
 
   <!-- Επίπεδο 2 -->
   <!-- 🗺️ Αντικαταστήστε το «Population Density (Dasymmetric Map)» με την ονομασία επιπέδου της επιλογής σας (γραμμή 201) -->
-  <input type="checkbox" id="denscoverToggle"> <strong>Population Density (Dasymmetric Map)</strong><br>
+  <input type="checkbox" id="denscoverToggle"> <strong>Πυκνότητα πληθυσμού (Δασυμετρικός χάρτης)</strong><br>
   <div class="layer-controls" id="denscoverControls">
     <label>Classification method:
       <select id="denscoverClassificationMethod">
@@ -225,7 +226,7 @@
 
   <!-- Επίπεδο 3 -->
   <!-- 🗺️ Αντικαταστήστε το «Population (Proportional symbols)» με την ονομασία επιπέδου της επιλογής σας (γραμμή 228) -->
-  <input type="checkbox" id="poipopToggle"> <strong>Population (Proportional symbols)</strong><br>
+  <input type="checkbox" id="poipopToggle"> <strong>Πληθυσμός (Αναλογικά σύμβολα)</strong><br>
   <div class="layer-controls" id="poipopControls">
     <label>Maximum circle radius (px): <span id="maxRadiusLabel" class="control-value">100</span>
       <input type="range" id="maxRadius" min="20" max="200" value="100">
@@ -241,7 +242,7 @@
 
   <!-- Επίπεδο 4 -->
   <!-- 🌍 Αντικαταστήστε το «Population potential (Isopleths map)» με την ονομασία επιπέδου της επιλογής σας (γραμμή 244) -->
-  <input type="checkbox" id="contoursToggle"> <strong>Population potential (Isopleths map)</strong><br>
+  <input type="checkbox" id="contoursToggle"> <strong>Δυναμικό πληθυσμού (Ισοπληθείς καμπύλες)</strong><br>
   <div class="layer-controls" id="contoursControls">
     <label>Opacity (contours): <span id="contoursOpacityLabel" class="control-value">80%</span>
       <input type="range" id="contoursOpacity" min="0" max="100" value="80">
@@ -251,7 +252,7 @@
 
   <!-- Επίπεδο 5 -->
   <!-- 🌍 Αντικαταστήστε το «Population (Dot map)» με την ονομασία επιπέδου της επιλογής σας (γραμμή 254) -->
-  <input type="checkbox" id="dotsToggle"> <strong>Population (Dot map)</strong><br>
+  <input type="checkbox" id="dotsToggle"> <strong>Πληθυσμός (Χάρτης Κουκίδων)</strong><br>
   <div class="layer-controls" id="dotsControls">
     <label>Dot size (px): <span id="dotSizeLabel" class="control-value">1.9</span>
       <input type="range" id="dotSize" min="0.5" max="6" step="0.1" value="1.9">
@@ -264,7 +265,7 @@
 
   <!-- Επίπεδο 6 -->
   <!-- 🌍 Αντικαταστήστε το «Municipal boundaries» με την ονομασία επιπέδου της επιλογής σας (γραμμή 267) -->
-  <input type="checkbox" id="boundariesToggle"> <strong>Municipal boundaries</strong><br>
+  <input type="checkbox" id="boundariesToggle"> <strong>Όρια Δήμων</strong><br>
   <div class="layer-controls" id="boundariesControls">
     <label>Opacity (boundaries): <span id="boundariesOpacityLabel" class="control-value">100%</span>
       <input type="range" id="boundariesOpacity" min="0" max="100" value="100">
@@ -340,8 +341,8 @@
 const map = new maplibregl.Map({
   container: 'map',           // Αντιστοιχεί στο στοιχείο <div id="map"> του HTML
   style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',  // Αρχικό υπόβαθρο
-  center: [28.4, 36.6],       // 🌍 [μήκος, πλάτος] - ΟΡΙΣΤΕ ΤΟ (ΚΑΤΑ ΠΡΟΣΕΓΓΙΣΗ) ΚΕΝΤΡΟ ΤΗΣ ΠΕΡΙΟΧΗΣ ΜΕΛΕΤΗΣ!
-  zoom: 7                    // 🌍 Αρχικό επίπεδο εστίασης - ΕΠΙΛΟΓΗ ΤΙΜΗΣ ΩΣΤΕ ΝΑ ΕΙΝΑΙ ΟΡΑΤΗ ΟΛΟΚΛΗΡΗ Η ΠΕΡΙΟΧΗ ΜΕΛΕΤΗΣ. ΜΙΚΡΟΤΕΡΕΣ ΤΙΜΕΣ = ΣΜΙΚΡΥΝΣΗ (ZOOM OUT)!
+  center: [22.4, 39.35],       // 🌍 [μήκος, πλάτος] - ΟΡΙΣΤΕ ΤΟ (ΚΑΤΑ ΠΡΟΣΕΓΓΙΣΗ) ΚΕΝΤΡΟ ΤΗΣ ΠΕΡΙΟΧΗΣ ΜΕΛΕΤΗΣ!
+  zoom: 8                    // 🌍 Αρχικό επίπεδο εστίασης - ΕΠΙΛΟΓΗ ΤΙΜΗΣ ΩΣΤΕ ΝΑ ΕΙΝΑΙ ΟΡΑΤΗ ΟΛΟΚΛΗΡΗ Η ΠΕΡΙΟΧΗ ΜΕΛΕΤΗΣ. ΜΙΚΡΟΤΕΡΕΣ ΤΙΜΕΣ = ΣΜΙΚΡΥΝΣΗ (ZOOM OUT)!
 });
 
 // ============================================================
@@ -371,41 +372,41 @@ const layerDefinitions = {
   popdens: {
     sourceId: 'popdens-src',                       // Εσωτερικό αναγνωριστικό της πηγής δεδομένων
     layerId: 'popdens-layer',                      // Εσωτερικό αναγνωριστικό του επιπέδου χάρτη
-    url: 'DATA FOLDER NAME ON GITHUB/GEOJSON FILE NAME',        // 🌍 Διαδρομή του αρχείου σας
-    dataField: 'FIELD NAME'                           // 🌍 Όνομα πεδίου (στήλης) στο αρχείο GeoJSON
+    url: 'data/dimoi_join(piknotita).geojson',        // 🌍 Διαδρομή του αρχείου σας
+    dataField: 'density'                           // 🌍 Όνομα πεδίου (στήλης) στο αρχείο GeoJSON
   },
   // Επίπεδο 2
   denscover: {
     sourceId: 'denscover-src',
     layerId: 'denscover-layer',
-    url: 'DATA FOLDER NAME ON GITHUB/GEOJSON FILE NAME',  // 🌍 Διαδρομή του αρχείου σας
-    dataField: 'FIELD NAME'                        // 🌍 Όνομα πεδίου (στήλης) στο αρχείο GeoJSON
+    url: 'data/dimoi_cover_dissolve(dasimetriki).geojson',  // 🌍 Διαδρομή του αρχείου σας
+    dataField: 'dimoi_cover_density'                        // 🌍 Όνομα πεδίου (στήλης) στο αρχείο GeoJSON
   },
   // Επίπεδο 3
   poipop: {
     sourceId: 'poipop-src',
     layerId: 'poipop-layer',
-    url: 'DATA FOLDER NAME ON GITHUB/GEOJSON FILE NAME',        // 🌍 Διαδρομή του αρχείου σας
-    dataField: 'FIELD NAME',                           // 🌍 Όνομα πεδίου (στήλης) στο αρχείο GeoJSON
-    maxValueApprox: 150000                         // 🌍 Ορίστε τη μέγιστη τιμή πληθυσμού (για την κλιμάκωση των μεγεθών των κύκλων)
+    url: 'data/center_centroids_pop.geojson',        // 🌍 Διαδρομή του αρχείου σας
+    dataField: 'DIMOI_POP_POPMUN2021',                           // 🌍 Όνομα πεδίου (στήλης) στο αρχείο GeoJSON
+    maxValueApprox: 164095                         // 🌍 Ορίστε τη μέγιστη τιμή πληθυσμού (για την κλιμάκωση των μεγεθών των κύκλων)
   },
   // Επίπεδο 4
   contours: {
     sourceId: 'contours-src',
     layerId: 'contours-layer',
-    url: 'DATA FOLDER NAME ON GITHUB/GEOJSON FILE NAME'     // 🌍 Διαδρομή του αρχείου σας
+    url: 'data/contour_pop.geojson'     // 🌍 Διαδρομή του αρχείου σας
   },
   // Επίπεδο 5
   dots: {
     sourceId: 'dots-src',
     layerId: 'dots-layer',
-    url: 'DATA FOLDER NAME ON GITHUB/GEOJSON FILE NAME'          // 🌍 Διαδρομή του αρχείου σας
+    url: 'data/dot_400_dimoi_pop_popmun2021.geojson'          // 🌍 Διαδρομή του αρχείου σας
   },
   // Επίπεδο 6
   boundaries: {
     sourceId: 'boundaries-src',
     layerId: 'boundaries-layer',
-    url: 'DATA FOLDER NAME ON GITHUB/GEOJSON FILE NAME'            // 🌍 Διαδρομή του αρχείου σας
+    url: 'data/dimoi_oria.geojson'            // 🌍 Διαδρομή του αρχείου σας
   }
 };
 
