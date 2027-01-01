@@ -379,34 +379,34 @@ const layerDefinitions = {
   denscover: {
     sourceId: 'denscover-src',
     layerId: 'denscover-layer',
-    url: 'DATA FOLDER NAME ON GITHUB/GEOJSON FILE NAME',  // 🌍 Διαδρομή του αρχείου σας
-    dataField: 'FIELD NAME'                        // 🌍 Όνομα πεδίου (στήλης) στο αρχείο GeoJSON
+    url: 'data/dimoi_cover_dissolve(dasimetriki).geojson',  // 🌍 Διαδρομή του αρχείου σας
+    dataField: 'dimoi_cover_density'                        // 🌍 Όνομα πεδίου (στήλης) στο αρχείο GeoJSON
   },
   // Επίπεδο 3
   poipop: {
     sourceId: 'poipop-src',
     layerId: 'poipop-layer',
-    url: 'DATA FOLDER NAME ON GITHUB/GEOJSON FILE NAME',        // 🌍 Διαδρομή του αρχείου σας
-    dataField: 'FIELD NAME',                           // 🌍 Όνομα πεδίου (στήλης) στο αρχείο GeoJSON
-    maxValueApprox: 150000                         // 🌍 Ορίστε τη μέγιστη τιμή πληθυσμού (για την κλιμάκωση των μεγεθών των κύκλων)
+    url: 'data/center_centroids_pop.geojson',        // 🌍 Διαδρομή του αρχείου σας
+    dataField: 'DIMOI_POP_POPMUN2021',                           // 🌍 Όνομα πεδίου (στήλης) στο αρχείο GeoJSON
+    maxValueApprox: 164095                         // 🌍 Ορίστε τη μέγιστη τιμή πληθυσμού (για την κλιμάκωση των μεγεθών των κύκλων)
   },
   // Επίπεδο 4
   contours: {
     sourceId: 'contours-src',
     layerId: 'contours-layer',
-    url: 'DATA FOLDER NAME ON GITHUB/GEOJSON FILE NAME'     // 🌍 Διαδρομή του αρχείου σας
+    url: 'data/contour_pop.geojson'     // 🌍 Διαδρομή του αρχείου σας
   },
   // Επίπεδο 5
   dots: {
     sourceId: 'dots-src',
     layerId: 'dots-layer',
-    url: 'DATA FOLDER NAME ON GITHUB/GEOJSON FILE NAME'          // 🌍 Διαδρομή του αρχείου σας
+    url: 'data/dot_400_dimoi_pop_popmun2021.geojson'          // 🌍 Διαδρομή του αρχείου σας
   },
   // Επίπεδο 6
   boundaries: {
     sourceId: 'boundaries-src',
     layerId: 'boundaries-layer',
-    url: 'DATA FOLDER NAME ON GITHUB/GEOJSON FILE NAME'            // 🌍 Διαδρομή του αρχείου σας
+    url: 'data/dimoi_oria.geojson'            // 🌍 Διαδρομή του αρχείου σας
   }
 };
 
