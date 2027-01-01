@@ -892,7 +892,7 @@ function loadPoipopLayer() {
       ensureSource(def.sourceId, geojson);
 
       const maxR = parseInt(document.getElementById('maxRadius').value,10);
-      const vL = def.maxValueApprox || 150000; // 🌍 Ορίστε την ίδια τιμή με τη γραμμή 390 (μέγιστη τιμή του πεδίου πληθυσμού στο αρχείο GeoJSON)
+      const vL = def.maxValueApprox || 164095; // 🌍 Ορίστε την ίδια τιμή με τη γραμμή 390 (μέγιστη τιμή του πεδίου πληθυσμού στο αρχείο GeoJSON)
       const radiusExpr = ['*', ['^', ['/', ['get', def.dataField], vL], 0.57], maxR]; // 🗺️ Κατά κανόνα δεν απαιτείται τροποποίηση, εκτός εάν επιθυμείτε να δοκιμάσετε εναλλακτικές τιμές κλιμάκωσης
 
       if (!map.getLayer(def.layerId)) {
@@ -901,10 +901,10 @@ function loadPoipopLayer() {
           type: 'circle',
           source: def.sourceId,
           paint: {
-            'circle-color': 'rgba(255,0,0,0.25)',  // 🌍 Γέμισμα/πλήρωση της απόχρωσης των κύκλων (το υπόμνημα χρησιμοποιεί μόνο περίγραμμα / βλ. γραμμές ~1170–1184)
+            'circle-color': 'rgba(140,150,198,0.25)',  // 🌍 Γέμισμα/πλήρωση της απόχρωσης των κύκλων (το υπόμνημα χρησιμοποιεί μόνο περίγραμμα / βλ. γραμμές ~1170–1184)
             'circle-radius': radiusExpr,
             'circle-opacity': parseInt(document.getElementById('poipopOpacity').value,10)/100,
-            'circle-stroke-color': 'red',          // 🌍 Απόχρωση του περιγράμματος των κύκλων (τροποποιήστε αντίστοιχα και το stroke="red" στο υπόμνημα, γραμμές ~1170–1184)
+            'circle-stroke-color': '#6e016b',          // 🌍 Απόχρωση του περιγράμματος των κύκλων (τροποποιήστε αντίστοιχα και το stroke="red" στο υπόμνημα, γραμμές ~1170–1184)
             'circle-stroke-width': 0.8
           }
         });
