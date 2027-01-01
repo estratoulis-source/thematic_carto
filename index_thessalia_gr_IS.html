@@ -932,7 +932,7 @@ function updatePoipopRadius() {
   if (!map.getLayer(def.layerId)) return;
   
   const maxR = parseInt(document.getElementById('maxRadius').value,10);
-  const vL = def.maxValueApprox || 150000; // 🌍 Ορίστε την ίδια τιμή με τις γραμμές 390 και 894 (μέγιστη τιμή του πεδίου πληθυσμού στο GeoJSON)
+  const vL = def.maxValueApprox || 164095; // 🌍 Ορίστε την ίδια τιμή με τις γραμμές 390 και 894 (μέγιστη τιμή του πεδίου πληθυσμού στο GeoJSON)
   const radiusExpr = ['*', ['^', ['/', ['get', def.dataField], vL], 0.57], maxR]; // 🗺️ Κατά κανόνα δεν απαιτείται τροποποίηση, εκτός εάν επιθυμείτε να δοκιμάσετε εναλλακτικές τιμές κλιμάκωσης
   
   map.setPaintProperty(def.layerId, 'circle-radius', radiusExpr);
@@ -951,7 +951,7 @@ function loadContoursLayer() {
   ensureSource(def.sourceId, def.url);
 
   const widthExpr = ['case', ['==', ['get', 'ID'], 1], 3, 1.2];
-  const color = '#8B0000';  // 🌍 Απόχρωση των καμπυλών (τροποποιήστε αντίστοιχα και το stroke="#8B0000" στο υπόμνημα, γραμμές ~1198–1199)
+  const color = '#6e016b';  // 🌍 Απόχρωση των καμπυλών (τροποποιήστε αντίστοιχα και το stroke="#8B0000" στο υπόμνημα, γραμμές ~1198–1199)
 
   if (!map.getLayer(def.layerId)) {
     map.addLayer({
@@ -996,7 +996,7 @@ function loadDotsLayer() {
       type: 'circle',
       source: def.sourceId,
       paint: {
-        'circle-color': '#ff0000',  // 🌍 Απόχρωση των κουκκίδων (τροποποιήστε αντίστοιχα και το fill="#ff0000" στο υπόμνημα, γραμμή ~1209)
+        'circle-color': '#6e016b',  // 🌍 Απόχρωση των κουκκίδων (τροποποιήστε αντίστοιχα και το fill="#ff0000" στο υπόμνημα, γραμμή ~1209)
         'circle-radius': dotSize,
         'circle-opacity': opacity
       }
@@ -1028,7 +1028,7 @@ function loadBoundariesLayer() {
       type: 'line',
       source: def.sourceId,
       paint: {
-        'line-color': '#bbbbbb',  // 🗺️ Απόχρωση των ορίων (τροποποιήστε αντίστοιχα και το stroke="#bbbbbb" στο υπόμνημα, γραμμή ~1217)
+        'line-color': '#f59e0b',  // 🗺️ Απόχρωση των ορίων (τροποποιήστε αντίστοιχα και το stroke="#bbbbbb" στο υπόμνημα, γραμμή ~1217)
         'line-width': 1,
         'line-opacity': parseInt(document.getElementById('boundariesOpacity').value,10)/100
       }
