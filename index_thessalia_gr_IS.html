@@ -1090,7 +1090,7 @@ function updateLegend() {
     const colors = layerDefinitions.popdens.colors;
     
     // 🌍 Αντικαταστήστε το «Choropleth map (people / km²)» με τον τίτλο υπομνήματος της επιλογής σας
-    html += `<div class="legend-title">Choropleth map (people / km²)</div>`;
+    html += `<div class="legend-title">Χωροπληθής Χάρτης (άνθρωποι / km²)</div>`;
     html += `<div class="legend-row"><div class="legend-color" style="background:${colors[0]}"></div><div>&lt; ${breaks[0]}</div></div>`;
     
     for (let i=0; i<breaks.length-1; i++){
@@ -1107,7 +1107,7 @@ function updateLegend() {
     const colors = layerDefinitions.denscover.colors;
     
     // 🌍 Αντικαταστήστε το «Dasymmetric map (people / km² by land cover zone)» με τον τίτλο υπομνήματος της επιλογής σας
-    html += `<div class="legend-title">Dasymmetric map (people / km² by land cover zone)</div>`;
+    html += `<div class="legend-title">Δασυμετρικός Χάρτης (άνθρωποι / km² ανά ζώνη εδαφοκάλυψης)</div>`;
     html += `<div class="legend-row"><div class="legend-color" style="background:${colors[0]}"></div><div>&lt; ${breaks[0]}</div></div>`;
     
     for (let i=0; i<breaks.length-1; i++){
@@ -1122,19 +1122,19 @@ function updateLegend() {
   // Υπόμνημα αναλογικών συμβόλων
   if (enabledLayers.poipop) {
     const maxR = parseInt(document.getElementById('maxRadius').value,10);
-    const maxVal = layerDefinitions.poipop.maxValueApprox || 150000; // 🌍 Ορίστε την ίδια τιμή με τις γραμμές 390 και 894 (μέγιστη τιμή του πεδίου πληθυσμού στο GeoJSON)
+    const maxVal = layerDefinitions.poipop.maxValueApprox || 164095; // 🌍 Ορίστε την ίδια τιμή με τις γραμμές 390 και 894 (μέγιστη τιμή του πεδίου πληθυσμού στο GeoJSON)
     
     // 🌍 Προσαρμόστε τις τιμές στο εύρος των δεδομένων σας
-    const value1 = 500;      // 🌍 Μικρότερος κύκλος (επιλέξτε ενδεικτική τιμή)
-    const value2 = 8000;     // 🌍 Μικρός–μεσαίος κύκλος (επιλέξτε ενδεικτική τιμή)
-    const value3 = 40000;     // 🌍 Μεσαίος–μεγάλος κύκλος (επιλέξτε ενδεικτική τιμή)
-    const value4 = 80000;    // 🌍 Μεγαλύτερος κύκλος (επιλέξτε ενδεικτική τιμή)
+    const value1 = 5000;      // 🌍 Μικρότερος κύκλος (επιλέξτε ενδεικτική τιμή)
+    const value2 = 30000;     // 🌍 Μικρός–μεσαίος κύκλος (επιλέξτε ενδεικτική τιμή)
+    const value3 = 8000;     // 🌍 Μεσαίος–μεγάλος κύκλος (επιλέξτε ενδεικτική τιμή)
+    const value4 = 160000;    // 🌍 Μεγαλύτερος κύκλος (επιλέξτε ενδεικτική τιμή)
     
     // Ετικέτες κειμένου που εμφανίζονται για κάθε κύκλο
-    const label1 = "500"; // 🌍 Ορίστε την ίδια τιμή με τη γραμμή 1127
-    const label2 = "8,000"; // 🌍 Ορίστε την ίδια τιμή με τη γραμμή 1128
-    const label3 = "40,000"; // 🌍 Ορίστε την ίδια τιμή με τη γραμμή 1129
-    const label4 = "80,000"; // 🌍 Ορίστε την ίδια τιμή με τη γραμμή 1130
+    const label1 = "5000"; // 🌍 Ορίστε την ίδια τιμή με τη γραμμή 1127
+    const label2 = "30,000"; // 🌍 Ορίστε την ίδια τιμή με τη γραμμή 1128
+    const label3 = "80,000"; // 🌍 Ορίστε την ίδια τιμή με τη γραμμή 1129
+    const label4 = "160,000"; // 🌍 Ορίστε την ίδια τιμή με τη γραμμή 1130
     
     // Υπολογισμός μεγεθών κύκλων με την εφαρμογή της μεθόδου του Flannery
     // Χρήση του 100% της maxRadius για ευκρινή απόδοση του υπομνήματος
